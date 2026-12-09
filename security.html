@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OxWallet Security &amp; Non-Custodial Verification Proof</title>
+  <meta name="description" content="Verify OxWallet's 100% non-custodial client-side cryptography, zero-server SMS #fragment escrow, local EIP-712 Hyperliquid signing, and transparent fee schedule." />
+  <style>
+    :root { --bg: #080b12; --card: #111827; --border: rgba(168,85,247,0.28); --text: #f1f5f9; --muted: #94a3b8; --accent: #c084fc; --green: #34d399; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 64px; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 99px; background: rgba(52,211,153,0.14); color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
+    h1 { font-size: 30px; margin: 14px 0 8px; line-height: 1.25; }
+    h2 { font-size: 20px; margin: 28px 0 12px; color: #e9d5ff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; font-size: 13px; color: #fde68a; }
+    a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: var(--muted); font-weight: 700; }
+    .cta { display: inline-block; margin-top: 12px; padding: 11px 20px; border-radius: 12px; background: linear-gradient(135deg, #9333ea, #4f46e5); color: #fff; font-weight: 800; }
+    .fa { direction: rtl; text-align: right; font-family: Tahoma, Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">🛡 VERIFIABLE NON-CUSTODIAL ARCHITECTURE</span>
+    <h1>OxWallet Security Proof &amp; Fee Transparency</h1>
+    <p style="color: var(--muted);">
+      Don't trust — verify. Every cryptographic key, mnemonic, transaction signature, and SMS transfer secret in OxWallet executes <strong>100% locally on your device</strong>.
+    </p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a class="cta" href="https://oxwallet.app/">🚀 Launch OxWallet Web/PWA</a>
+      <a class="cta" style="background: rgba(255,255,255,0.08);" href="https://t.me/OxWalletAppBot/wallet">✈️ Open Telegram Mini App</a>
+      <a class="cta" style="background: rgba(52,211,153,0.16); color: #6ee7b7;" href="/v1/wallet/security-proof">📄 Live JSON Security Manifest</a>
+    </div>
+
+    <h2>1. Five Non-Negotiable Cryptographic Guarantees</h2>
+    <div class="grid">
+      <div class="card">
+        <strong>🔐 Local-Only Seed &amp; AES-256-GCM Vault</strong>
+        <p style="color: var(--muted); font-size: 14px;">BIP39 12-word mnemonics are generated via browser/OS WebCrypto CSPRNG and encrypted locally with AES-256-GCM + PBKDF2-SHA256 (and AndroidKeyStore hardware biometrics on Android). Neither your seed nor your PIN ever leaves your device.</p>
+      </div>
+      <div class="card">
+        <strong>📱 Zero-Server <code>#fragment</code> SMS / Link Escrow</strong>
+        <p style="color: var(--muted); font-size: 14px;">Each SMS/Link transfer creates a fresh 128-bit ephemeral HD wallet client-side. The secret entropy (and optional PIN cipher) lives strictly inside the URL <code>#claim=...</code> fragment, which browsers NEVER send over HTTP to any server.</p>
+      </div>
+      <div class="card">
+        <strong>⚡ Local EIP-712 Hyperliquid Perps Signing</strong>
+        <p style="color: var(--muted); font-size: 14px;">Perpetual futures orders, leverage updates, and withdrawals are signed locally with your EVM private key via EIP-712 before broadcast. Zero KYC, zero exchange custody, zero arbitrary account freezes.</p>
+      </div>
+      <div class="card">
+        <strong>🛡 Privacy Coins + 30+ Live Chains</strong>
+        <p style="color: var(--muted); font-size: 14px;">Supports Monero (XMR), Zcash (ZEC), Dash, Firo, Secret, PIVX, Oasis Sapphire alongside BTC, ETH, TON, SOL, TRON, BNB, Arbitrum, Base &amp; 1,623+ custom EVM networks.</p>
+      </div>
+    </div>
+
+    <h2>2. Verify Offline Yourself in 30 Seconds</h2>
+    <div class="card">
+      <ol style="margin: 0; padding-left: 20px; color: #cbd5e1; font-size: 14px;">
+        <li>Open <code>https://oxwallet.app</code> and open Browser DevTools → <strong>Network</strong> tab.</li>
+        <li>Turn on <strong>Offline / Airplane Mode</strong> and tap <strong>Create New Wallet</strong>.</li>
+        <li>Watch OxWallet generate your 12-word BIP39 phrase and derive BTC, ETH, TON, SOL, TRON &amp; XMR addresses with <strong>zero network requests</strong>.</li>
+        <li>Inspect every outgoing payload during Send / Perps — only public addresses and pre-signed raw transactions are ever transmitted.</li>
+      </ol>
+    </div>
+
+    <h2>3. Transparent Business Model (How OxWallet Makes Money)</h2>
+    <div class="card">
+      <p style="color: var(--muted); font-size: 14px; margin-top: 0;">A wallet with no clear revenue model is a red flag. Here is our exact, public fee schedule:</p>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>OxWallet Fee</th><th>Partner Affiliate Share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Wallet Creation, Storage, Send &amp; Receive</td><td><strong>0%</strong> (Network gas only)</td><td>—</td></tr>
+          <tr><td>SMS / Share-Link Transfers &amp; Red Packets</td><td><strong>0%</strong></td><td>Auto-binds claimers as your referral</td></tr>
+          <tr><td>Cross-Chain &amp; Privacy Swaps (incl. XMR)</td><td><strong>1.50%</strong></td><td><strong>20% – 30%</strong> of fee paid to referrer</td></tr>
+          <tr><td>P2P Escrow Marketplace</td><td><strong>1.50%</strong></td><td><strong>20% – 30%</strong> of fee paid to referrer</td></tr>
+          <tr><td>Hyperliquid Perpetuals (Builder Code)</td><td><strong>0.05%</strong> (5 bps)</td><td><strong>20% – 30%</strong> of fee paid to referrer</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Open-Source Client Verification Modules</h2>
+    <div class="card" style="font-size: 14px; color: #cbd5e1;">
+      Client cryptographic modules audited &amp; verifiable in our repository:<br />
+      • <code>src/wallet/crypto.ts</code> — BIP39/BIP32 HD derivation &amp; local multi-chain signing<br />
+      • <code>src/wallet/vault.ts</code> — AES-256-GCM + PBKDF2-SHA256 local vault encryption<br />
+      • <code>src/wallet/smsTransfer.ts</code> — Zero-knowledge <code>#fragment</code> SMS/Link escrow<br />
+      • <code>src/wallet/hyperliquid.ts</code> — Client-side EIP-712 Hyperliquid Perps signing<br />
+      <p style="margin-top: 10px;"><a href="https://github.com/Oxchanger/oxwallet-security-proof" target="_blank" rel="noopener">View Public Client Verification Repository on GitHub →</a></p>
+    </div>
+
+    <div class="card fa">
+      <h2 style="margin-top: 0;">🛡 شفافیت امنیتی OxWallet (فارسی)</h2>
+      <p style="color: #cbd5e1; font-size: 14px;">
+        • <strong>۱۰۰٪ غیرحضانتی:</strong> عبارت ۱۲ کلمه‌ای و کلید خصوصی فقط روی دستگاه خودت تولید و با AES-256-GCM رمزنگاری می‌شود و هرگز به سرور ارسال نمی‌شود.<br />
+        • <strong>ارسال پیامکی/لینکی بدون سرور:</strong> کلید موقت انتقال فقط در بخش <code>#fragment</code> لینک قرار می‌گیرد که مرورگر هرگز به سرور نمی‌فرستد.<br />
+        • <strong>بدون KYC و بدون فریز:</strong> پشتیبانی از مونرو (XMR)، بیت‌کوین، تتر، تون، سولانا، ترون و فیوچرز Hyperliquid با امضای محلی.<br />
+        • <strong>شفافیت درآمد:</strong> نگهداری و ارسال مستقیم ۰٪ کارمزد دارد؛ درآمد پلتفرم فقط از کارمزد شفاف سواپ، P2P و Builder Code فیوچرز است که <strong>۲۰٪ تا ۳۰٪ آن</strong> به‌صورت آنی به همکاران افیلیت پرداخت می‌شود.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
