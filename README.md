@@ -1,6 +1,6 @@
 ﻿# OxWallet — Public Client-Side Security & Cryptography Proof
 
-**Live App:** [https://oxwallet.app](https://oxwallet.app) • **Telegram Mini App:** [@OxWalletAppBot](https://t.me/OxWalletAppBot/wallet) • **Security Page:** [https://oxwallet.app/security](https://oxwallet.app/security)
+**Live App:** [https://oxwallet.app](https://oxwallet.app) • **OxPay Gateway:** [https://oxwallet.app/oxpay](https://oxwallet.app/oxpay) • **WooCommerce Plugin:** [Oxchanger/oxpay-woocommerce](https://github.com/Oxchanger/oxpay-woocommerce) • **Telegram Mini App:** [@OxWalletAppBot](https://t.me/OxWalletAppBot/wallet) • **Security Page:** [https://oxwallet.app/security](https://oxwallet.app/security)
 
 This repository publishes the exact client-side cryptographic modules running in **OxWallet** so anyone can independently audit and verify our **100% Non-Custodial** guarantees.
 
@@ -26,6 +26,7 @@ This repository publishes the exact client-side cryptographic modules running in
 - **SMS / Share-Link Transfers & 500-Winner Red Packets:** `0%`
 - **Cross-Chain & Privacy Swaps (incl. Monero XMR):** `1.50%`
 - **P2P Escrow Marketplace:** `1.50%`
+- **OxPay Crypto Payment Gateway (Non-Custodial Direct Wallet or Custodial Vault + WooCommerce Plugin):** `0.50%` flat
 - **Hyperliquid Perpetuals Builder Code:** `0.05%` (5 bps)
 - **Partner / Affiliate Rev-Share:** `20%–30%` of platform fees paid directly to referrers in USDT
 
